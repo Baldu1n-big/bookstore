@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface BookService {
 
-    List<BookCardDto> findAll();
+    List<BookCardDto> findAll(String genre);
 
     BookDetailDto findById(Long id);
 }

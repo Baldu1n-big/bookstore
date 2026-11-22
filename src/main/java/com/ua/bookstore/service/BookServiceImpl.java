@@ -1,5 +1,6 @@
 package com.ua.bookstore.service;
 
+import com.ua.bookstore.domain.Book;
 import com.ua.bookstore.exception.BookNotFoundException;
 import com.ua.bookstore.repository.BookRepository;
 import com.ua.bookstore.service.mapper.BookMapper;
@@ -21,8 +22,11 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookCardDto> findAll() {
-        return bookRepository.findAll().stream()
+    public List<BookCardDto> findAll(String genre) {
+        List<Book> books = (genre == null || genre.isBlank())
+                ? bookRepository.findAll()
+                : bookRepository.findByGenre(genre.trim());
+        return books.stream()
                 .map(bookMapper::toCard)
                 .toList();
     }

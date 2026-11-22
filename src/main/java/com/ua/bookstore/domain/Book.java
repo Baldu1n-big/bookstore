@@ -13,12 +13,14 @@ public class Book {
     private Integer publishedYear;
     private String coverUrl;
     private String description;
+    private String genre;
 
     public Book() {
     }
 
     public Book(Long id, String title, String author, String publisher, BigDecimal price,
-                Integer pages, Integer publishedYear, String coverUrl, String description) {
+                Integer pages, Integer publishedYear, String coverUrl, String description,
+                String genre) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -28,6 +30,7 @@ public class Book {
         this.publishedYear = publishedYear;
         this.coverUrl = coverUrl;
         this.description = description;
+        this.genre = genre;
     }
 
     public Long getId() {
@@ -100,5 +103,13 @@ public class Book {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
     }
 }

@@ -11,6 +11,7 @@ public record BookDetailDto(
         Integer pages,
         Integer publishedYear,
         String coverUrl,
-        String description
+        String description,
+        String genre
 ) {
 }

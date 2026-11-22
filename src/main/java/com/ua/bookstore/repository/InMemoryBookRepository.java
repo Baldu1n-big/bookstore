@@ -24,6 +24,13 @@ public class InMemoryBookRepository implements BookRepository {
     }
 
     @Override
+    public List<Book> findByGenre(String genre) {
+        return findAll().stream()
+                .filter(book -> genre.equalsIgnoreCase(book.getGenre()))
+                .toList();
+    }
+
+    @Override
     public Optional<Book> findById(Long id) {
         return Optional.ofNullable(books.get(id));
     }
@@ -35,5 +42,10 @@ public class InMemoryBookRepository implements BookRepository {
         }
         books.put(book.getId(), book);
         return book;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return books.remove(id) != null;
     }
 }

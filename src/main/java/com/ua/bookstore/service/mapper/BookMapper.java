@@ -28,7 +28,8 @@ public class BookMapper {
                 book.getPages(),
                 book.getPublishedYear(),
                 book.getCoverUrl(),
-                book.getDescription()
+                book.getDescription(),
+                book.getGenre()
         );
     }
 }
