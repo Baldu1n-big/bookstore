@@ -6,6 +6,7 @@ import com.ua.bookstore.repository.BookRepository;
 import com.ua.bookstore.service.mapper.BookMapper;
 import com.ua.bookstore.web.dto.BookCardDto;
 import com.ua.bookstore.web.dto.BookDetailDto;
+import com.ua.bookstore.web.dto.BookRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,5 +37,28 @@ public class BookServiceImpl implements BookService {
         return bookRepository.findById(id)
                 .map(bookMapper::toDetail)
                 .orElseThrow(() -> new BookNotFoundException(id));
+    }
+
+    @Override
+    public BookDetailDto create(BookRequest request) {
+        Book book = bookMapper.toDomain(request);
+        return bookMapper.toDetail(bookRepository.save(book));
+    }
+
+    @Override
+    public BookDetailDto update(Long id, BookRequest request) {
+        if (bookRepository.findById(id).isEmpty()) {
+            throw new BookNotFoundException(id);
+        }
+        Book book = bookMapper.toDomain(request);
+        book.setId(id);
+        return bookMapper.toDetail(bookRepository.save(book));
+    }
+
+    @Override
+    public void delete(Long id) {
+        if (!bookRepository.deleteById(id)) {
+            throw new BookNotFoundException(id);
+        }
     }
 }
