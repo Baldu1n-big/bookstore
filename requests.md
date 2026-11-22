@@ -14,12 +14,6 @@ curl http://localhost:8080/api/books
 curl -G http://localhost:8080/api/books --data-urlencode "genre=Проза"
 ```
 
-Якщо термінал на Windows псує кирилицю, можна передати жанр уже закодованим:
-
-```bash
-curl "http://localhost:8080/api/books?genre=%D0%9F%D1%80%D0%BE%D0%B7%D0%B0"
-```
-
 ## Книга за id
 
 ```bash
