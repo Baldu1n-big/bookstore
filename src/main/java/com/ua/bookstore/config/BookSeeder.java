@@ -1,0 +1,42 @@
+package com.ua.bookstore.config;
+
+import com.ua.bookstore.domain.Book;
+import com.ua.bookstore.repository.BookRepository;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+
+@Component
+public class BookSeeder implements ApplicationRunner {
+
+    private final BookRepository bookRepository;
+
+    public BookSeeder(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
+    }
+
+    @Override
+    public void run(ApplicationArguments args) {
+        bookRepository.save(new Book(null, "Інтернат", "Сергій Жадан", "Meridian Czernowitz",
+                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg",
+                "Три дні з життя вчителя, який їде через охоплене війною місто, щоб забрати племінника з інтернату."));
+
+        bookRepository.save(new Book(null, "Felix Austria", "Софія Андрухович", "Видавництво Старого Лева",
+                new BigDecimal("320.00"), 288, 2014, "/covers/felix-austria.jpg",
+                "Історія служниці та її господині у Станиславові на початку ХХ століття."));
+
+        bookRepository.save(new Book(null, "Солодка Даруся", "Марія Матіос", "Піраміда",
+                new BigDecimal("260.00"), 224, 2004, "/covers/solodka-darusia.jpg",
+                "Драма про долю буковинського села через кілька поколінь."));
+
+        bookRepository.save(new Book(null, "Маруся Чурай", "Ліна Костенко", "А-ба-ба-га-ла-ма-га",
+                new BigDecimal("290.00"), 224, 2011, "/covers/marusia-churai.jpg",
+                "Історичний роман у віршах про легендарну полтавську піснярку."));
+
+        bookRepository.save(new Book(null, "Захар Беркут", "Іван Франко", "Фоліо",
+                new BigDecimal("180.00"), 192, 2019, "/covers/zakhar-berkut.jpg",
+                "Повість про боротьбу карпатської громади з монгольською навалою."));
+    }
+}
