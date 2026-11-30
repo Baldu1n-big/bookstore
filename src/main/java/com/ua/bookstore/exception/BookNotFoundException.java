@@ -1,9 +1,9 @@
 package com.ua.bookstore.exception;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
-@ResponseStatus(HttpStatus.NOT_FOUND)
+/**
+ * Книгу за id не знайдено. З pz 1.5 цей виняток обробляє GlobalExceptionHandler і повертає
+ * 404 зі структурованим тілом, тому @ResponseStatus тут більше не потрібен.
+ */
 public class BookNotFoundException extends RuntimeException {
 
     public BookNotFoundException(Long id) {

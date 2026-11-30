@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: bookstore
+
+  # Підключення до PostgreSQL (БД піднімається через docker-compose).
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/bookstore}
+    username: ${SPRING_DATASOURCE_USERNAME:bookstore}
+    password: ${SPRING_DATASOURCE_PASSWORD:bookstore}
+    driver-class-name: org.postgresql.Driver
+
+  # gz 2.2: схему веде Liquibase, а не Hibernate.
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      # gz 2.2: validate — Hibernate лише перевіряє, що таблиці збігаються із сутностями,
+      # а створює їх Liquibase. (На gz 2.1 тут було update — Hibernate генерував схему сам.)
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false   # сесія не тримається на весь HTTP-запит
+
+server:
+  port: 8080

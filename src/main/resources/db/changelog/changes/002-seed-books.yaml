@@ -1,0 +1,142 @@
+# Зміна 002 — стартові книги. Раніше їх додавав BookSeeder у коді; тепер початкові дані
+# теж під версіями й з'являються на будь-якій чистій базі самі.
+# id задаємо явно (1..5), щоб рядки book_tags однозначно посилалися на свою книгу через
+# book_id. У Postgres колонка id — IDENTITY, тож наприкінці зсуваємо лічильник (RESTART WITH 6),
+# інакше перша книга через POST отримала б id=1 і впала на дублікаті ключа.
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-books
+      author: bookstore
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Інтернат"}
+              - column: {name: author, value: "Сергій Жадан"}
+              - column: {name: publisher, value: "Meridian Czernowitz"}
+              - column: {name: price, valueNumeric: 350.00}
+              - column: {name: pages, valueNumeric: 336}
+              - column: {name: published_year, valueNumeric: 2017}
+              - column: {name: cover_url, value: "/covers/internat.jpg"}
+              - column: {name: description, value: "Три дні з життя вчителя, який їде через охоплене війною місто, щоб забрати племінника з інтернату."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 1}}
+              - {column: {name: tag, value: "війна"}}
+              - {column: {name: position, valueNumeric: 0}}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 1}}
+              - {column: {name: tag, value: "сучасна проза"}}
+              - {column: {name: position, valueNumeric: 1}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Felix Austria"}
+              - column: {name: author, value: "Софія Андрухович"}
+              - column: {name: publisher, value: "Видавництво Старого Лева"}
+              - column: {name: price, valueNumeric: 320.00}
+              - column: {name: pages, valueNumeric: 288}
+              - column: {name: published_year, valueNumeric: 2014}
+              - column: {name: cover_url, value: "/covers/felix-austria.jpg"}
+              - column: {name: description, value: "Історія служниці та її господині у Станиславові на початку ХХ століття."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 2}}
+              - {column: {name: tag, value: "Галичина"}}
+              - {column: {name: position, valueNumeric: 0}}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 2}}
+              - {column: {name: tag, value: "початок ХХ ст."}}
+              - {column: {name: position, valueNumeric: 1}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Солодка Даруся"}
+              - column: {name: author, value: "Марія Матіос"}
+              - column: {name: publisher, value: "Піраміда"}
+              - column: {name: price, valueNumeric: 260.00}
+              - column: {name: pages, valueNumeric: 224}
+              - column: {name: published_year, valueNumeric: 2004}
+              - column: {name: cover_url, value: "/covers/solodka-darusia.jpg"}
+              - column: {name: description, value: "Драма про долю буковинського села через кілька поколінь."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 3}}
+              - {column: {name: tag, value: "Буковина"}}
+              - {column: {name: position, valueNumeric: 0}}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 3}}
+              - {column: {name: tag, value: "драма"}}
+              - {column: {name: position, valueNumeric: 1}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Маруся Чурай"}
+              - column: {name: author, value: "Ліна Костенко"}
+              - column: {name: publisher, value: "А-ба-ба-га-ла-ма-га"}
+              - column: {name: price, valueNumeric: 290.00}
+              - column: {name: pages, valueNumeric: 224}
+              - column: {name: published_year, valueNumeric: 2011}
+              - column: {name: cover_url, value: "/covers/marusia-churai.jpg"}
+              - column: {name: description, value: "Історичний роман у віршах про легендарну полтавську піснярку."}
+              - column: {name: genre, value: "Поезія"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 4}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 4}}
+              - {column: {name: tag, value: "роман у віршах"}}
+              - {column: {name: position, valueNumeric: 1}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Захар Беркут"}
+              - column: {name: author, value: "Іван Франко"}
+              - column: {name: publisher, value: "Фоліо"}
+              - column: {name: price, valueNumeric: 180.00}
+              - column: {name: pages, valueNumeric: 192}
+              - column: {name: published_year, valueNumeric: 2019}
+              - column: {name: cover_url, value: "/covers/zakhar-berkut.jpg"}
+              - column: {name: description, value: "Повість про боротьбу карпатської громади з монгольською навалою."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 5}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 5}}
+              - {column: {name: tag, value: "Карпати"}}
+              - {column: {name: position, valueNumeric: 1}}
+
+        - sql:
+            sql: "ALTER TABLE books ALTER COLUMN id RESTART WITH 6"

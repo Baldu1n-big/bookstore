@@ -6,6 +6,11 @@ import com.ua.bookstore.web.dto.BookDetailDto;
 import com.ua.bookstore.web.dto.BookRequest;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
+/**
+ * Перетворення Book у DTO й назад. Винесено окремо від сервісу, щоб мапінг був в одному місці.
+ */
 @Component
 public class BookMapper {
 
@@ -20,6 +25,10 @@ public class BookMapper {
     }
 
     public BookDetailDto toDetail(Book book) {
+        // Копіюємо tags у звичайний список прямо тут, у транзакції: це змушує ліниву
+        // колекцію завантажитись із БД. Інакше в DTO потрапив би проксі, і серіалізація
+        // поза сесією впала б LazyInitializationException.
+        List<String> tags = book.getTags() == null ? List.of() : List.copyOf(book.getTags());
         return new BookDetailDto(
                 book.getId(),
                 book.getTitle(),
@@ -30,7 +39,8 @@ public class BookMapper {
                 book.getPublishedYear(),
                 book.getCoverUrl(),
                 book.getDescription(),
-                book.getGenre()
+                book.getGenre(),
+                tags
         );
     }
 
@@ -45,6 +55,7 @@ public class BookMapper {
         book.setCoverUrl(request.coverUrl());
         book.setDescription(request.description());
         book.setGenre(request.genre());
+        book.setTags(request.tags() == null ? List.of() : List.copyOf(request.tags()));
         return book;
     }
 }

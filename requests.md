@@ -8,10 +8,50 @@
 curl http://localhost:8080/api/books
 ```
 
-## Фільтр за жанром
+## Фільтри
+
+За жанром:
 
 ```bash
 curl -G http://localhost:8080/api/books --data-urlencode "genre=Проза"
+```
+
+За діапазоном ціни:
+
+```bash
+curl "http://localhost:8080/api/books?minPrice=200&maxPrice=320"
+```
+
+Пошук за назвою (LIKE, тобто підрядок):
+
+```bash
+curl -G http://localhost:8080/api/books --data-urlencode "q=місто"
+```
+
+Якщо термінал на Windows псує кирилицю, можна передати значення вже закодованим:
+
+```bash
+curl "http://localhost:8080/api/books?genre=%D0%9F%D1%80%D0%BE%D0%B7%D0%B0"
+```
+
+## Список жанрів
+
+```bash
+curl http://localhost:8080/api/books/genres
+```
+
+## Сторінка з пагінацією і сортуванням
+
+`page` рахується з 0, типовий `size` — 20, `sort` у форматі `поле,asc|desc`.
+
+```bash
+curl "http://localhost:8080/api/books/page?page=0&size=5&sort=price,desc"
+```
+
+Та сама сторінка з фільтром за жанром:
+
+```bash
+curl "http://localhost:8080/api/books/page?genre=Проза&size=5&sort=title,asc"
 ```
 
 ## Книга за id
@@ -20,7 +60,7 @@ curl -G http://localhost:8080/api/books --data-urlencode "genre=Проза"
 curl http://localhost:8080/api/books/1
 ```
 
-Неіснуюча книга — 404:
+Неіснуюча книга — 404 зі структурованим тілом:
 
 ```bash
 curl -i http://localhost:8080/api/books/999
@@ -31,7 +71,15 @@ curl -i http://localhost:8080/api/books/999
 ```bash
 curl -i -X POST http://localhost:8080/api/books \
   -H "Content-Type: application/json" \
-  -d '{"title":"Ворошиловград","author":"Сергій Жадан","publisher":"Фоліо","price":340.00,"pages":448,"publishedYear":2010,"coverUrl":"/covers/voroshylovhrad.jpg","description":"Роман про повернення додому.","genre":"Проза"}'
+  -d '{"title":"Ворошиловград","author":"Сергій Жадан","publisher":"Фоліо","price":340.00,"pages":448,"publishedYear":2010,"coverUrl":"/covers/voroshylovhrad.jpg","description":"Роман про повернення додому.","genre":"Проза","tags":["сучасна проза"]}'
+```
+
+Невалідне тіло — 400 з переліком проблем (порожня назва, від'ємна ціна):
+
+```bash
+curl -i -X POST http://localhost:8080/api/books \
+  -H "Content-Type: application/json" \
+  -d '{"title":"","author":"","price":-5,"genre":""}'
 ```
 
 ## Оновити книгу (200, або 404 якщо такої немає)
@@ -39,7 +87,7 @@ curl -i -X POST http://localhost:8080/api/books \
 ```bash
 curl -i -X PUT http://localhost:8080/api/books/1 \
   -H "Content-Type: application/json" \
-  -d '{"title":"Інтернат","author":"Сергій Жадан","publisher":"Meridian Czernowitz","price":399.00,"pages":336,"publishedYear":2017,"coverUrl":"/covers/internat.jpg","description":"Оновлений опис.","genre":"Проза"}'
+  -d '{"title":"Інтернат","author":"Сергій Жадан","publisher":"Meridian Czernowitz","price":399.00,"pages":336,"publishedYear":2017,"coverUrl":"/covers/internat.jpg","description":"Оновлений опис.","genre":"Проза","tags":["війна","сучасна проза"]}'
 ```
 
 ## Видалити книгу (204, або 404 якщо такої немає)

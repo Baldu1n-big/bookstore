@@ -1,0 +1,150 @@
+# Зміна 003 — ще кілька книг (окремий changeSet). Додаємо новим файлом, а не правкою 002:
+# застосований changeSet редагувати не можна (контрольна сума). Разом стає 12 книг — досить,
+# щоб пагінація давала кілька сторінок. Наприкінці знову зсуваємо лічильник (RESTART WITH 13).
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-more-books
+      author: bookstore
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Тигролови"}
+              - column: {name: author, value: "Іван Багряний"}
+              - column: {name: publisher, value: "Клуб Сімейного Дозвілля"}
+              - column: {name: price, valueNumeric: 240.00}
+              - column: {name: pages, valueNumeric: 352}
+              - column: {name: published_year, valueNumeric: 2020}
+              - column: {name: cover_url, value: "/covers/tyhrolovy.jpg"}
+              - column: {name: description, value: "Пригодницький роман про втечу з заслання й життя в уссурійській тайзі."}
+              - column: {name: genre, value: "Пригоди"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 6}}
+              - {column: {name: tag, value: "пригоди"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Місто"}
+              - column: {name: author, value: "Валер'ян Підмогильний"}
+              - column: {name: publisher, value: "Основи"}
+              - column: {name: price, valueNumeric: 270.00}
+              - column: {name: pages, valueNumeric: 304}
+              - column: {name: published_year, valueNumeric: 2017}
+              - column: {name: cover_url, value: "/covers/misto.jpg"}
+              - column: {name: description, value: "Роман про молодого селянина, який підкорює Київ 1920-х."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 7}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Лісова пісня"}
+              - column: {name: author, value: "Леся Українка"}
+              - column: {name: publisher, value: "Знання"}
+              - column: {name: price, valueNumeric: 150.00}
+              - column: {name: pages, valueNumeric: 160}
+              - column: {name: published_year, valueNumeric: 2018}
+              - column: {name: cover_url, value: "/covers/lisova-pisnia.jpg"}
+              - column: {name: description, value: "Драма-феєрія про кохання Мавки й сільського хлопця Лукаша."}
+              - column: {name: genre, value: "Драматургія"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 8}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Тіні забутих предків"}
+              - column: {name: author, value: "Михайло Коцюбинський"}
+              - column: {name: publisher, value: "Фоліо"}
+              - column: {name: price, valueNumeric: 160.00}
+              - column: {name: pages, valueNumeric: 128}
+              - column: {name: published_year, valueNumeric: 2016}
+              - column: {name: cover_url, value: "/covers/tini.jpg"}
+              - column: {name: description, value: "Повість про кохання Івана й Марічки на тлі життя гуцулів."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 9}}
+              - {column: {name: tag, value: "Карпати"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Записки українського самашедшого"}
+              - column: {name: author, value: "Ліна Костенко"}
+              - column: {name: publisher, value: "А-ба-ба-га-ла-ма-га"}
+              - column: {name: price, valueNumeric: 310.00}
+              - column: {name: pages, valueNumeric: 416}
+              - column: {name: published_year, valueNumeric: 2011}
+              - column: {name: cover_url, value: "/covers/zapysky.jpg"}
+              - column: {name: description, value: "Щоденник програміста на тлі подій початку 2000-х."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 10}}
+              - {column: {name: tag, value: "сучасна проза"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "Інтернат. Графічний роман"}
+              - column: {name: author, value: "Сергій Жадан"}
+              - column: {name: publisher, value: "Meridian Czernowitz"}
+              - column: {name: price, valueNumeric: 450.00}
+              - column: {name: pages, valueNumeric: 128}
+              - column: {name: published_year, valueNumeric: 2021}
+              - column: {name: cover_url, value: "/covers/internat-graphic.jpg"}
+              - column: {name: description, value: "Графічна адаптація роману «Інтернат»."}
+              - column: {name: genre, value: "Графічний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 11}}
+              - {column: {name: tag, value: "комікс"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Музей покинутих секретів"}
+              - column: {name: author, value: "Оксана Забужко"}
+              - column: {name: publisher, value: "Комора"}
+              - column: {name: price, valueNumeric: 420.00}
+              - column: {name: pages, valueNumeric: 832}
+              - column: {name: published_year, valueNumeric: 2013}
+              - column: {name: cover_url, value: "/covers/muzei.jpg"}
+              - column: {name: description, value: "Сімейна сага, що охоплює кілька поколінь і три епохи."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 12}}
+              - {column: {name: tag, value: "сучасна проза"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - sql:
+            sql: "ALTER TABLE books ALTER COLUMN id RESTART WITH 13"
