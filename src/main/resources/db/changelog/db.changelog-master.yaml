@@ -8,3 +8,5 @@ databaseChangeLog:
       file: db/changelog/changes/002-seed-books.yaml
   - include:
       file: db/changelog/changes/003-seed-more-books.yaml
+  - include:
+      file: db/changelog/changes/004-seed-more-books.yaml

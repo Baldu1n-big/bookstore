@@ -1,0 +1,210 @@
+# Зміна 004 — ще 10 книг окремим changeSet'ом (id 13..22).
+# Разом стає 22 книги — цього досить для кількох сторінок пагінації (основна тема pz 2.3).
+# Як завжди, не правимо застосовані зміни, а додаємо нову; наприкінці зсуваємо лічильник.
+databaseChangeLog:
+  - changeSet:
+      id: 004-seed-more-books
+      author: bookstore
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Хіба ревуть воли, як ясла повні?"}
+              - column: {name: author, value: "Панас Мирний"}
+              - column: {name: publisher, value: "Знання"}
+              - column: {name: price, valueNumeric: 230.00}
+              - column: {name: pages, valueNumeric: 400}
+              - column: {name: published_year, valueNumeric: 2019}
+              - column: {name: cover_url, value: "/covers/khiba-revut.jpg"}
+              - column: {name: description, value: "Соціально-психологічний роман про долю Чіпки."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 13}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Чорна рада"}
+              - column: {name: author, value: "Пантелеймон Куліш"}
+              - column: {name: publisher, value: "Фоліо"}
+              - column: {name: price, valueNumeric: 200.00}
+              - column: {name: pages, valueNumeric: 288}
+              - column: {name: published_year, valueNumeric: 2018}
+              - column: {name: cover_url, value: "/covers/chorna-rada.jpg"}
+              - column: {name: description, value: "Перший український історичний роман про події 1663 року."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 14}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Кайдашева сім'я"}
+              - column: {name: author, value: "Іван Нечуй-Левицький"}
+              - column: {name: publisher, value: "Основи"}
+              - column: {name: price, valueNumeric: 170.00}
+              - column: {name: pages, valueNumeric: 256}
+              - column: {name: published_year, valueNumeric: 2017}
+              - column: {name: cover_url, value: "/covers/kaidasheva.jpg"}
+              - column: {name: description, value: "Соціально-побутова повість про життя однієї родини."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 15}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Диво"}
+              - column: {name: author, value: "Павло Загребельний"}
+              - column: {name: publisher, value: "Фоліо"}
+              - column: {name: price, valueNumeric: 310.00}
+              - column: {name: pages, valueNumeric: 576}
+              - column: {name: published_year, valueNumeric: 2016}
+              - column: {name: cover_url, value: "/covers/dyvo.jpg"}
+              - column: {name: description, value: "Роман, що поєднує добу Київської Русі й сучасність."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 16}}
+              - {column: {name: tag, value: "історія"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Я (Романтика)"}
+              - column: {name: author, value: "Микола Хвильовий"}
+              - column: {name: publisher, value: "Смолоскип"}
+              - column: {name: price, valueNumeric: 190.00}
+              - column: {name: pages, valueNumeric: 160}
+              - column: {name: published_year, valueNumeric: 2020}
+              - column: {name: cover_url, value: "/covers/ya-romantyka.jpg"}
+              - column: {name: description, value: "Новела доби Розстріляного відродження."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 17}}
+              - {column: {name: tag, value: "класика"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Жовтий князь"}
+              - column: {name: author, value: "Василь Барка"}
+              - column: {name: publisher, value: "Київ"}
+              - column: {name: price, valueNumeric: 260.00}
+              - column: {name: pages, valueNumeric: 304}
+              - column: {name: published_year, valueNumeric: 2015}
+              - column: {name: cover_url, value: "/covers/zhovtyi-kniaz.jpg"}
+              - column: {name: description, value: "Роман про Голодомор 1932–1933 років."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 18}}
+              - {column: {name: tag, value: "Голодомор"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "Нація"}
+              - column: {name: author, value: "Марія Матіос"}
+              - column: {name: publisher, value: "А-ба-ба-га-ла-ма-га"}
+              - column: {name: price, valueNumeric: 220.00}
+              - column: {name: pages, valueNumeric: 232}
+              - column: {name: published_year, valueNumeric: 2014}
+              - column: {name: cover_url, value: "/covers/natsiia.jpg"}
+              - column: {name: description, value: "Збірка новел про долі людей на Буковині."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 19}}
+              - {column: {name: tag, value: "Буковина"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Тореадори з Васюківки"}
+              - column: {name: author, value: "Всеволод Нестайко"}
+              - column: {name: publisher, value: "Веселка"}
+              - column: {name: price, valueNumeric: 240.00}
+              - column: {name: pages, valueNumeric: 544}
+              - column: {name: published_year, valueNumeric: 2019}
+              - column: {name: cover_url, value: "/covers/toreadory.jpg"}
+              - column: {name: description, value: "Пригоди двох сільських хлопчаків."}
+              - column: {name: genre, value: "Дитяча література"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 20}}
+              - {column: {name: tag, value: "пригоди"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Доця"}
+              - column: {name: author, value: "Тамара Горіха Зерня"}
+              - column: {name: publisher, value: "Білка"}
+              - column: {name: price, valueNumeric: 300.00}
+              - column: {name: pages, valueNumeric: 288}
+              - column: {name: published_year, valueNumeric: 2019}
+              - column: {name: cover_url, value: "/covers/dotsia.jpg"}
+              - column: {name: description, value: "Роман про Донецьк 2014 року й волонтерський рух."}
+              - column: {name: genre, value: "Проза"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 21}}
+              - {column: {name: tag, value: "війна"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "За Сестрою"}
+              - column: {name: author, value: "Андрій Чайковський"}
+              - column: {name: publisher, value: "Апріорі"}
+              - column: {name: price, valueNumeric: 180.00}
+              - column: {name: pages, valueNumeric: 224}
+              - column: {name: published_year, valueNumeric: 2017}
+              - column: {name: cover_url, value: "/covers/za-sestroiu.jpg"}
+              - column: {name: description, value: "Історична повість про козацькі часи й татарський полон."}
+              - column: {name: genre, value: "Історичний роман"}
+        - insert:
+            tableName: book_tags
+            columns:
+              - {column: {name: book_id, valueNumeric: 22}}
+              - {column: {name: tag, value: "пригоди"}}
+              - {column: {name: position, valueNumeric: 0}}
+
+        - sql:
+            sql: "ALTER TABLE books ALTER COLUMN id RESTART WITH 23"

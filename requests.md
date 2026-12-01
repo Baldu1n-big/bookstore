@@ -44,14 +44,22 @@ curl http://localhost:8080/api/books/genres
 
 `page` рахується з 0, типовий `size` — 20, `sort` у форматі `поле,asc|desc`.
 
+Перша сторінка (книги 1–5 за назвою):
+
 ```bash
-curl "http://localhost:8080/api/books/page?page=0&size=5&sort=price,desc"
+curl "http://localhost:8080/api/books/page?page=0&size=5&sort=title,asc"
 ```
 
-Та сама сторінка з фільтром за жанром:
+Друга сторінка (наступні 5) — ті самі параметри, лише `page=1`:
 
 ```bash
-curl "http://localhost:8080/api/books/page?genre=Проза&size=5&sort=title,asc"
+curl "http://localhost:8080/api/books/page?page=1&size=5&sort=title,asc"
+```
+
+Сторінка з фільтром за жанром і сортуванням за ціною:
+
+```bash
+curl "http://localhost:8080/api/books/page?genre=Проза&size=5&sort=price,desc"
 ```
 
 ## Книга за id
