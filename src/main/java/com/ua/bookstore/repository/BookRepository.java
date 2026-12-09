@@ -20,6 +20,8 @@ public interface BookRepository {
 
     List<String> findGenres();
 
+    List<Book> searchFullText(String q);
+
     Optional<Book> findById(Long id);
 
     Book save(Book book);

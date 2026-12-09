@@ -49,4 +49,9 @@ public interface BookJpaRepository extends JpaRepository<Book, Long> {
 
     @Query("SELECT DISTINCT b.genre FROM Book b WHERE b.genre IS NOT NULL ORDER BY b.genre")
     List<String> findDistinctGenres();
+
+    @Query(value = "SELECT * FROM books WHERE search_vector @@ plainto_tsquery('simple', :q) "
+            + "ORDER BY ts_rank(search_vector, plainto_tsquery('simple', :q)) DESC, id",
+            nativeQuery = true)
+    List<Book> searchFullText(@Param("q") String q);
 }

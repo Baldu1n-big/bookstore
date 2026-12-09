@@ -40,6 +40,21 @@ curl "http://localhost:8080/api/books?genre=%D0%9F%D1%80%D0%BE%D0%B7%D0%B0"
 curl http://localhost:8080/api/books/genres
 ```
 
+## Повнотекстовий пошук
+
+Шукає за словом (а не підрядком), з урахуванням усіх форм написання в межах конфігурації
+`simple`, і сортує за релевантністю:
+
+```bash
+curl -G http://localhost:8080/api/books/search --data-urlencode "q=місто"
+```
+
+Кілька слів звужують результат (книги, де є обидва):
+
+```bash
+curl -G http://localhost:8080/api/books/search --data-urlencode "q=історичний роман"
+```
+
 ## Сторінка з пагінацією і сортуванням
 
 `page` рахується з 0, типовий `size` — 20, `sort` у форматі `поле,asc|desc`.

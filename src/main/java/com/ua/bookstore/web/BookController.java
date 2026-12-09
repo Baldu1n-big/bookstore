@@ -55,6 +55,11 @@ public class BookController {
         return bookService.findGenres();
     }
 
+    @GetMapping("/search")
+    public List<BookCardDto> searchFullText(@RequestParam String q) {
+        return bookService.searchFullText(q);
+    }
+
     @GetMapping("/{id}")
     public BookDetailDto getById(@PathVariable Long id) {
         return bookService.findById(id);

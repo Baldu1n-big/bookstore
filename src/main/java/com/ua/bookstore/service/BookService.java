@@ -19,6 +19,8 @@ public interface BookService {
 
     List<String> findGenres();
 
+    List<BookCardDto> searchFullText(String q);
+
     BookDetailDto findById(Long id);
 
     BookDetailDto create(BookRequest request);

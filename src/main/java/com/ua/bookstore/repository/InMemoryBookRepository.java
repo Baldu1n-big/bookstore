@@ -68,6 +68,27 @@ public class InMemoryBookRepository implements BookRepository {
     }
 
     @Override
+    public List<Book> searchFullText(String q) {
+        if (q == null || q.isBlank()) {
+            return List.of();
+        }
+        String[] words = q.toLowerCase().trim().split("\\s+");
+        return findAll().stream()
+                .filter(b -> {
+                    String haystack = ((b.getTitle() == null ? "" : b.getTitle()) + " "
+                            + (b.getAuthor() == null ? "" : b.getAuthor()) + " "
+                            + (b.getDescription() == null ? "" : b.getDescription())).toLowerCase();
+                    for (String w : words) {
+                        if (!haystack.contains(w)) {
+                            return false;
+                        }
+                    }
+                    return true;
+                })
+                .toList();
+    }
+
+    @Override
     public Optional<Book> findById(Long id) {
         return Optional.ofNullable(books.get(id));
     }

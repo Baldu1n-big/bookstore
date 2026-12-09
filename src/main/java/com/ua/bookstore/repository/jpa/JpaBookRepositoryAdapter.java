@@ -47,6 +47,11 @@ public class JpaBookRepositoryAdapter implements BookRepository {
     }
 
     @Override
+    public List<Book> searchFullText(String q) {
+        return (q == null || q.isBlank()) ? List.of() : jpa.searchFullText(q.trim());
+    }
+
+    @Override
     public Optional<Book> findById(Long id) {
         return jpa.findById(id);
     }
