@@ -6,10 +6,12 @@ import com.ua.bookstore.service.BookService;
 import com.ua.bookstore.web.dto.BookCardDto;
 import com.ua.bookstore.web.dto.BookDetailDto;
 import com.ua.bookstore.web.dto.BookRequest;
+import com.ua.bookstore.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -43,17 +45,19 @@ class BookControllerTest {
 
     private BookDetailDto sampleDetail() {
         return new BookDetailDto(1L, "Інтернат", "Сергій Жадан", "Meridian Czernowitz",
-                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg", "Опис", "Проза");
+                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg", "Опис", "Проза",
+                List.of("війна"));
     }
 
     private BookRequest sampleRequest() {
         return new BookRequest("Інтернат", "Сергій Жадан", "Meridian Czernowitz",
-                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg", "Опис", "Проза");
+                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg", "Опис", "Проза",
+                List.of("війна"));
     }
 
     @Test
     void getAll_returnsBookCards() throws Exception {
-        when(bookService.findAll(null)).thenReturn(List.of(
+        when(bookService.search(null, null, null, null)).thenReturn(List.of(
                 new BookCardDto(1L, "Інтернат", "Сергій Жадан", new BigDecimal("350.00"), "/covers/internat.jpg")));
 
         mockMvc.perform(get("/api/books"))
@@ -69,7 +73,8 @@ class BookControllerTest {
         mockMvc.perform(get("/api/books/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.genre").value("Проза"));
+                .andExpect(jsonPath("$.genre").value("Проза"))
+                .andExpect(jsonPath("$.tags[0]").value("війна"));
     }
 
     @Test
@@ -145,5 +150,32 @@ class BookControllerTest {
 
         mockMvc.perform(delete("/api/books/999"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void page_returnsPageDtoWithMetadata() throws Exception {
+        PageDto<BookCardDto> page = new PageDto<>(
+                List.of(new BookCardDto(1L, "Інтернат", "Сергій Жадан", new BigDecimal("350.00"), "/covers/internat.jpg")),
+                0, 20, 1, 1);
+        when(bookService.searchPage(eq(null), eq(null), eq(null), eq(null), any(Pageable.class)))
+                .thenReturn(page);
+
+        mockMvc.perform(get("/api/books/page"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].title").value("Інтернат"))
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(20))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.totalPages").value(1));
+    }
+
+    @Test
+    void genres_returnsList() throws Exception {
+        when(bookService.findGenres()).thenReturn(List.of("Історичний роман", "Проза"));
+
+        mockMvc.perform(get("/api/books/genres"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0]").value("Історичний роман"));
     }
 }

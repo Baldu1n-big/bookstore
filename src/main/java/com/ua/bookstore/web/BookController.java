@@ -4,7 +4,9 @@ import com.ua.bookstore.service.BookService;
 import com.ua.bookstore.web.dto.BookCardDto;
 import com.ua.bookstore.web.dto.BookDetailDto;
 import com.ua.bookstore.web.dto.BookRequest;
+import com.ua.bookstore.web.dto.PageDto;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -31,8 +34,25 @@ public class BookController {
     }
 
     @GetMapping
-    public List<BookCardDto> getAll(@RequestParam(required = false) String genre) {
-        return bookService.findAll(genre);
+    public List<BookCardDto> getAll(@RequestParam(required = false) String genre,
+                                    @RequestParam(required = false) BigDecimal minPrice,
+                                    @RequestParam(required = false) BigDecimal maxPrice,
+                                    @RequestParam(required = false) String q) {
+        return bookService.search(genre, minPrice, maxPrice, q);
+    }
+
+    @GetMapping("/page")
+    public PageDto<BookCardDto> getPage(@RequestParam(required = false) String genre,
+                                        @RequestParam(required = false) BigDecimal minPrice,
+                                        @RequestParam(required = false) BigDecimal maxPrice,
+                                        @RequestParam(required = false) String q,
+                                        Pageable pageable) {
+        return bookService.searchPage(genre, minPrice, maxPrice, q, pageable);
+    }
+
+    @GetMapping("/genres")
+    public List<String> getGenres() {
+        return bookService.findGenres();
     }
 
     @GetMapping("/{id}")

@@ -7,6 +7,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Component
 public class BookSeeder implements ApplicationRunner {
@@ -19,24 +20,35 @@ public class BookSeeder implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        if (bookRepository.findAll().isEmpty()) {
+            seed();
+        }
+    }
+
+    public void seed() {
         bookRepository.save(new Book(null, "Інтернат", "Сергій Жадан", "Meridian Czernowitz",
                 new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg",
-                "Три дні з життя вчителя, який їде через охоплене війною місто, щоб забрати племінника з інтернату.", "Проза"));
+                "Три дні з життя вчителя, який їде через охоплене війною місто, щоб забрати племінника з інтернату.",
+                "Проза", List.of("війна", "сучасна проза")));
 
         bookRepository.save(new Book(null, "Felix Austria", "Софія Андрухович", "Видавництво Старого Лева",
                 new BigDecimal("320.00"), 288, 2014, "/covers/felix-austria.jpg",
-                "Історія служниці та її господині у Станиславові на початку ХХ століття.", "Історичний роман"));
+                "Історія служниці та її господині у Станиславові на початку ХХ століття.",
+                "Історичний роман", List.of("Галичина", "початок ХХ ст.")));
 
         bookRepository.save(new Book(null, "Солодка Даруся", "Марія Матіос", "Піраміда",
                 new BigDecimal("260.00"), 224, 2004, "/covers/solodka-darusia.jpg",
-                "Драма про долю буковинського села через кілька поколінь.", "Проза"));
+                "Драма про долю буковинського села через кілька поколінь.",
+                "Проза", List.of("Буковина", "драма")));
 
         bookRepository.save(new Book(null, "Маруся Чурай", "Ліна Костенко", "А-ба-ба-га-ла-ма-га",
                 new BigDecimal("290.00"), 224, 2011, "/covers/marusia-churai.jpg",
-                "Історичний роман у віршах про легендарну полтавську піснярку.", "Поезія"));
+                "Історичний роман у віршах про легендарну полтавську піснярку.",
+                "Поезія", List.of("класика", "роман у віршах")));
 
         bookRepository.save(new Book(null, "Захар Беркут", "Іван Франко", "Фоліо",
                 new BigDecimal("180.00"), 192, 2019, "/covers/zakhar-berkut.jpg",
-                "Повість про боротьбу карпатської громади з монгольською навалою.", "Історичний роман"));
+                "Повість про боротьбу карпатської громади з монгольською навалою.",
+                "Історичний роман", List.of("класика", "Карпати")));
     }
 }

@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-books
+      author: bookstore
+      changes:
+        - createTable:
+            tableName: books
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author
+                  type: varchar(255)
+              - column:
+                  name: publisher
+                  type: varchar(255)
+              - column:
+                  name: price
+                  type: numeric(19, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: pages
+                  type: integer
+              - column:
+                  name: published_year
+                  type: integer
+              - column:
+                  name: cover_url
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: varchar(2000)
+              - column:
+                  name: genre
+                  type: varchar(255)
+
+        - createTable:
+            tableName: book_tags
+            columns:
+              - column:
+                  name: book_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag
+                  type: varchar(255)
+              - column:
+                  name: position
+                  type: integer
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_book_tags_book
+            baseTableName: book_tags
+            baseColumnNames: book_id
+            referencedTableName: books
+            referencedColumnNames: id

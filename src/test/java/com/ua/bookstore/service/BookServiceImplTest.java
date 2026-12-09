@@ -28,12 +28,14 @@ class BookServiceImplTest {
 
     private Book sampleBook() {
         return new Book(1L, "Інтернат", "Сергій Жадан", "Meridian Czernowitz",
-                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg", "Опис", "Проза");
+                new BigDecimal("350.00"), 336, 2017, "/covers/internat.jpg",
+                "Опис", "Проза", List.of("війна"));
     }
 
     private BookRequest sampleRequest() {
         return new BookRequest("Місто", "Валер'ян Підмогильний", "Основи",
-                new BigDecimal("270.00"), 304, 2017, "/covers/misto.jpg", "Опис", "Проза");
+                new BigDecimal("270.00"), 304, 2017, "/covers/misto.jpg", "Опис", "Проза",
+                List.of("класика"));
     }
 
     @Test
@@ -57,13 +59,13 @@ class BookServiceImplTest {
     }
 
     @Test
-    void findById_returnsDetail() {
+    void findById_returnsDetailWithTags() {
         when(repository.findById(1L)).thenReturn(Optional.of(sampleBook()));
 
         BookDetailDto detail = service.findById(1L);
 
         assertThat(detail.id()).isEqualTo(1L);
-        assertThat(detail.author()).isEqualTo("Сергій Жадан");
+        assertThat(detail.tags()).containsExactly("війна");
     }
 
     @Test

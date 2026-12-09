@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record BookRequest(
         @NotBlank(message = "назва обов'язкова")
@@ -23,6 +24,8 @@ public record BookRequest(
         String description,
 
         @NotBlank(message = "жанр обов'язковий")
-        String genre
+        String genre,
+
+        List<String> tags
 ) {
 }

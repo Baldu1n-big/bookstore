@@ -1,6 +1,7 @@
 package com.ua.bookstore.web.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record BookDetailDto(
         Long id,
@@ -12,6 +13,7 @@ public record BookDetailDto(
         Integer publishedYear,
         String coverUrl,
         String description,
-        String genre
+        String genre,
+        List<String> tags
 ) {
 }
